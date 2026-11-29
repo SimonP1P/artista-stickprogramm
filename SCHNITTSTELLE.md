@@ -15,13 +15,14 @@ Koordinaten in mm, Ursprung = Rahmenmitte, +y nach oben. Objektnummern in Befehl
 | `ende` | Ende |  | – | Endpunkt (Standard: Sprung zurück zur Rahmenmitte) |
 | `garnkarte` | string |  | `"Default"` | Garnkarte (Befehl `garnkarten_liste`): jede Farbe → nächstes Garn; „keine“ = ohne (Standard „Default“ wie die Maschine) |
 | `gruppen` | Record<string, GruppeJson> |  | – | **Gruppen** („Group“ im Original): Schlüssel → Name und Transformation. Objekte nennen ihre Gruppe im Feld `gruppe`. Reihenfolge der Transformationen: je Objekt → je Gruppe (um die Mitte ihrer Objekte) → ganzes Design |
-| `kuerzeste_verbindung` | boolean |  | `false` | Closest Join: jedes Objekt ohne eigenen Einstich beginnt nahe dem vorigen Ende (nicht bei Schrift) |
+| `kuerzeste_verbindung` | boolean |  | `true` | Closest Join: jedes Objekt ohne eigenen Einstich beginnt nahe dem vorigen Ende (nicht bei Schrift). Standard **an** (Nutzer 29.11.2026: kurze Fäden, die 185 schneidet nicht); das Original stickt ohne den Befehl „Closest Join“ wie gezeichnet, seine Musterdesigns liegen aber zu 96 % auf dem kürzesten Weg (`Analyse_Teil3/16` §3a) |
 | `name` | string |  | `"Design"` | Name des Designs (erscheint in der Designliste der Maschine) |
 | `objekte` | ObjektJson[] |  | – | Stickobjekte in Stickreihenfolge |
 | `rahmen` | string |  | `"artista 130 x 100"` | Stickrahmen (Befehl `rahmen_liste`); bei einem eigenen Rahmen sein Name (gilt dann `eigener_rahmen`) |
 | `start` | Start |  | – | Startpunkt (Standard: Rahmenmitte) |
 | `stoff` | "0 Software Defaults" \| "Knit Light Weight" \| "Knit Medium Weight" \| "Knit Heavy Weight" \| "Terry Medium Weight" \| "Terry Heavy Weight" \| "Woven Light Weight" \| "Woven Medium Weight" \| "Woven Heavy Weight" |  | `"0 Software Defaults"` | Stoff: ändert Dichte, Unterlage, Zugausgleich (8 Stoffe + Software Defaults) |
 | `transform` | Transformation |  | – | Transformation des ganzen Designs (um seine Mitte) |
+| `unterlage_strick` | boolean |  | `true` | **Unterlage auf Strick** (eigene Erweiterung, Nutzer 29.11.2026): bei einem Strick-Stoff („Knit …“) bekommen Flächen (Step, Füllmuster) ohne eigene Angabe `unterlage` eine Unterlage, damit sie sich nicht zusammenziehen und keine Lücken zeigen. Das Original schaltet die Unterlage auf keinem Stoff selbst ein (Handbuch: „You may need to add underlay“, `Analyse_Teil3/05`). Standard an |
 | `version` | number |  | – | Fassung des Formats (ohne Angabe: aktuelle Fassung) |
 | `vorlage` | string |  | – | Vorlage, aus der das Design entstand (Handbuch Kap. 9: „the template from which the design was created“) – nur zur Anzeige und als Vorschlag bei „Werte in Vorlage speichern“; die Werte selbst stehen in `einstellungen` |
 
@@ -739,7 +740,7 @@ Transformation in der JSON-Form (`"transform"` am Objekt oder am Design).
 | `aussen` | boolean |  | `false` | Satinkante **außen** um die Fläche (nur bei `art` satin): die Innenkante liegt `einzug` mm in der Fläche, die Kante wächst nach außen, die Farbe des Objekts bleibt ganz sichtbar (dicke Umrandung im einfachen Modus). Ohne: Mitte der Kante `einzug` mm in der Fläche (eigene Festlegung, Wunsch Nutzer 21.11.2026) |
 | `breite` | number |  | `2.0` | Breite der Satinkante in mm, 0,5 … 10 (nur bei `art` satin; Standard 2 wie die Satinlinie). Die Kante ist ein Band um die Fläche, in Satinsäulen zerlegt wie „Satin automatisch“ (`satinflaeche`) |
 | `breite_anteil` | number |  | – | Breite der Satinkante in **Prozent der Buchstabenhöhe**, 1 … 30 (nur Text und Monogramm, gilt statt `breite`; Größe/Skalieren zählt mit). Einfacher Modus: 6 → 3 mm bei 50 mm hohen Buchstaben; unter 1 mm wird daraus eine kräftige Linie (Dreifach, Stichlänge 12 % der Höhe, 1–2,5 mm) wie bei EasyStitch (Wunsch Nutzer 21.11.2026, eigene Festlegung) |
-| `einzug` | number |  | `0.3` | Versatz der Linie nach innen in mm, 0 … 3 (Standard 0,3 – eigene Festlegung, am Kalibrierblatt V12 prüfen); bei `aussen`: wie weit die Innenkante der Satinkante in der Fläche liegt |
+| `einzug` | number |  | – | Versatz der Linie nach innen in mm, 0 … 3; bei `aussen`: wie weit die Innenkante der Satinkante in der Fläche liegt. Ohne Angabe (eigene Festlegung, Probestick 29.11.2026: Lücke zwischen Füllung und Satinkante auf Strick): Lauf/Dreifach 0,3 mm; Satinkante 0,6 mm, auf Strick („Knit …“) 1,0 mm |
 | `farbe` | string |  | `"#000000"` | Garnfarbe „#rrggbb“ (Standard schwarz) |
 | `laenge` | number |  | – | Stichlänge in mm bei Lauf/Dreifach, 0,3 … 12,7 (ohne Angabe: Stil) |
 

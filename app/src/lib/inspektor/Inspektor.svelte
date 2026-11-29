@@ -530,7 +530,11 @@
         {/each}
         <div class="frow">
           <label class="fl" for="dkv" title="Closest Join: Ein- und Ausstich jedes Objekts so legen, dass die Verbindungen am kürzesten sind">Kürzeste Verbindung</label>
-          <div class="fc"><input id="dkv" type="checkbox" checked={arbeit.design.kuerzeste_verbindung === true} onchange={(ev) => arbeit.aendern((d) => (d.kuerzeste_verbindung = (ev.currentTarget as HTMLInputElement).checked))} style="width:16px; height:16px" /></div>
+          <div class="fc"><input id="dkv" type="checkbox" checked={arbeit.design.kuerzeste_verbindung !== false} onchange={(ev) => arbeit.aendern((d) => (d.kuerzeste_verbindung = (ev.currentTarget as HTMLInputElement).checked))} style="width:16px; height:16px" /></div>
+        </div>
+        <div class="frow">
+          <label class="fl" for="dus" title="Bei Strick-Stoffen bekommen Flächen (Step, Füllmuster) automatisch eine Unterlage – gegen Zusammenziehen und Lücken">Unterlage auf Strick</label>
+          <div class="fc"><input id="dus" type="checkbox" checked={arbeit.design.unterlage_strick !== false} onchange={(ev) => arbeit.aendern((d) => (d.unterlage_strick = (ev.currentTarget as HTMLInputElement).checked))} style="width:16px; height:16px" /></div>
         </div>
         <div class="frow">
           <label class="fl" for="dvb" title={VERBINDER_HILFE[arbeit.verbinderArt]}>Verbinder</label>

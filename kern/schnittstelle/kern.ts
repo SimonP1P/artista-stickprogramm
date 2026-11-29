@@ -531,8 +531,10 @@ export type DesignJson = {
    */
   gruppen?: Record<string, GruppeJson>;
   /**
-   * Closest Join: jedes Objekt ohne eigenen Einstich beginnt nahe dem vorigen Ende (nicht bei Schrift)
-   * @default false
+   * Closest Join: jedes Objekt ohne eigenen Einstich beginnt nahe dem vorigen Ende (nicht bei Schrift). Standard
+   * **an** (Nutzer 29.11.2026: kurze Fäden, die 185 schneidet nicht); das Original stickt ohne den Befehl „Closest
+   * Join“ wie gezeichnet, seine Musterdesigns liegen aber zu 96 % auf dem kürzesten Weg (`Analyse_Teil3/16` §3a)
+   * @default true
    */
   kuerzeste_verbindung?: boolean;
   /**
@@ -556,6 +558,14 @@ export type DesignJson = {
   stoff?: "0 Software Defaults" | "Knit Light Weight" | "Knit Medium Weight" | "Knit Heavy Weight" | "Terry Medium Weight" | "Terry Heavy Weight" | "Woven Light Weight" | "Woven Medium Weight" | "Woven Heavy Weight";
   /** Transformation des ganzen Designs (um seine Mitte) */
   transform?: (Transformation | null);
+  /**
+   * **Unterlage auf Strick** (eigene Erweiterung, Nutzer 29.11.2026): bei einem Strick-Stoff („Knit …“) bekommen
+   * Flächen (Step, Füllmuster) ohne eigene Angabe `unterlage` eine Unterlage, damit sie sich nicht zusammenziehen
+   * und keine Lücken zeigen. Das Original schaltet die Unterlage auf keinem Stoff selbst ein (Handbuch: „You may need
+   * to add underlay“, `Analyse_Teil3/05`). Standard an
+   * @default true
+   */
+  unterlage_strick?: boolean;
   /** Fassung des Formats (ohne Angabe: aktuelle Fassung) */
   version?: number | null;
   /**
@@ -4006,11 +4016,11 @@ export type UmrandungJson = {
    */
   breite_anteil?: number | null;
   /**
-   * Versatz der Linie nach innen in mm, 0 … 3 (Standard 0,3 – eigene Festlegung, am Kalibrierblatt V12 prüfen); bei
-   * `aussen`: wie weit die Innenkante der Satinkante in der Fläche liegt
-   * @default 0.3
+   * Versatz der Linie nach innen in mm, 0 … 3; bei `aussen`: wie weit die Innenkante der Satinkante in der Fläche
+   * liegt. Ohne Angabe (eigene Festlegung, Probestick 29.11.2026: Lücke zwischen Füllung und Satinkante auf Strick):
+   * Lauf/Dreifach 0,3 mm; Satinkante 0,6 mm, auf Strick („Knit …“) 1,0 mm
    */
-  einzug?: number;
+  einzug?: number | null;
   /**
    * Garnfarbe „#rrggbb“ (Standard schwarz)
    * @default "#000000"

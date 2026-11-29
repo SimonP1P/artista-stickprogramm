@@ -332,3 +332,19 @@ Der Nutzer hat das Programm (Oberfläche v3, Rust-Kern) auf dem Windows-PC an de
 
 **Folgerung:** Der Weg Programm → `stick-api` → `stick-maschine` → artista 185 funktioniert am Gerät bis zum Sticken.
 Welche Einzelschritte von V10 (Prüfen, Liste lesen, Abbrechen) dabei liefen, ist nicht gemeldet.
+
+## Probesticks mit der neuen Oberfläche (vor dem 29.11.2026, Fotos und Bericht des Nutzers, Person vor Ort: Samuel)
+Gestickt aus dem Programm (Installer 0.1.x) über COM3: (a) Design im großen Ovalrahmen 255 × 145 mit Satinbalken in
+einem Lauf-Kasten, Satinring, Text „Text“ (Swiss-Block-ähnlich) und Step-Quadrat mit Satinkante, auf dunklem Strick;
+(b) Design im Rahmen 50 × 72 (drei Satinbalken 1,5/2,5/4 mm in einem Lauf-Kasten, Step-Balken in zweiter Farbe) auf
+Webware. Es gibt keinen Mitschnitt und keine Design-Datei.
+
+| Befund | Bewertung | Sicherheit |
+|---|---|---|
+| Übertragen und Sticken klappen; Breite der Balken, Rahmen und Kreis stimmen mit dem Bildschirm überein (Nutzer: „echt on point“), leichter Verzug auf Strick | bestätigt | hoch (Sichtprüfung) |
+| **Display während der Übertragung leer** (hell, ohne Inhalt), danach normal | wahrscheinlich normal im PC-Modus; das Original lässt sich am Gerät nicht beobachten | mittel |
+| Lange Fäden zwischen Objekten (Balken → Kastenecke) und zwischen Buchstaben | Sprünge, die 185 schneidet nicht (wie im Original). Kastenanfang lag „wie gezeichnet“ weit weg → **Kürzeste Verbindung jetzt Standard** (29.11.2026) | hoch |
+| Querlinie im breiten Satinbalken etwa auf einem Drittel der Höhe, Ausstich rechts in der Mitte | im Nachbau (Rechteck als Satinfläche) nicht nachvollziehbar – ein Zug von unten nach oben; Design-Datei fehlt → beim nächsten Test mit Datei wiederholen (ROADMAP) | offen |
+| Step-Quadrat auf Strick: Rillen und Lücken zwischen den Reihen | Original: auf Stoffen keine Auto-Unterlage, Strick lockerer (0,45 mm) → **Unterlage auf Strick** als eigene Erweiterung (Standard an) | mittel |
+| Dunkle Lücke zwischen Step-Füllung und Satinkante (Umrandung) | Überlapp 0,64 mm am Bildschirm reichte auf Strick nicht → Satinkante 0,6 mm (Strick 1,0 mm) in der Fläche + Edge-Walk-Unterlage | mittel (Nachtest offen) |
+| Schwarze Pünktchen am Rand der gelben Step-Fläche | Unterfaden wird hochgezogen: Fadenspannung an der Maschine (Oberfaden zu straff oder Unterfaden zu locker), nicht das Programm | mittel |

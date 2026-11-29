@@ -3,6 +3,8 @@
   "rahmen": "artista 255 x 145 Oval",
   "stoff": "Woven Heavy Weight",
   "einstellungen": {"lauf": {"variabel": true}, "tatami": {"versatz": 0.75}, "verbinder": {"vernaeh_stiche": 4}},
+  "kuerzeste_verbindung": false,
+  "unterlage_strick": false,
   "objekte": [
     {"art": "satin", "farbe": "#aa0000", "unterlage": "zickzack",
      "seite_a": [[-50, 80], [-20, 85], [10, 80]], "seite_b": [[-50, 72], [-20, 75], [10, 72]]},

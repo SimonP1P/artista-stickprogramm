@@ -2,6 +2,8 @@
   "name": "vergleich_beispiel",
   "rahmen": "artista 130 x 100",
   "stoff": "0 Software Defaults",
+  "kuerzeste_verbindung": false,
+  "unterlage_strick": false,
   "objekte": [
     {
       "art": "tatami",

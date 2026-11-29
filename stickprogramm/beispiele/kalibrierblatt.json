@@ -47,6 +47,14 @@
       "farbe": "#27ae60",
       "unterlage": "auto",
       "position": [0, -38]
+    },
+    {
+      "art": "tatami",
+      "name": "Verlauf",
+      "farbe": "#e67e22",
+      "winkel": 90,
+      "umriss": {"rechteck": {"mitte": [0, -58], "breite": 60, "hoehe": 14}},
+      "effekte": {"verlauf": {"profil": "linear", "min": 0.4, "max": 2.0}}
     }
   ]
 }

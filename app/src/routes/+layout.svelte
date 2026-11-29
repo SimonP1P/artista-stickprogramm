@@ -32,9 +32,16 @@
     )
       ev.preventDefault();
   }
+  // Keine Eingabe-Vorschläge des Browsers (Probestick 29.11.2026: WebView2 zeigte unter einem Zahlenfeld einen leeren
+  // weißen Kasten – die Liste früher getippter Werte). Jedes Feld bekommt beim ersten Fokus autocomplete="off".
+  function ohneVorschlaege(ev: FocusEvent) {
+    const t = ev.target as HTMLElement | null;
+    if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA") && !t.hasAttribute("autocomplete")) t.setAttribute("autocomplete", "off");
+  }
 </script>
 
 <svelte:window oncontextmenu={kontextmenue} onkeydowncapture={browserTasten} />
+<svelte:document onfocusincapture={ohneVorschlaege} />
 
 {@render children()}
 <Tooltip />

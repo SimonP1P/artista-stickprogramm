@@ -675,11 +675,12 @@ auswahl! {
     }
 }
 
+fn ja() -> bool {
+    true
+}
+
 fn umrandung_art() -> UmrandungArt {
     UmrandungArt::Dreifach
-}
-fn umrandung_einzug() -> f64 {
-    crate::design::UMRANDUNG_EINZUG
 }
 fn umrandung_breite() -> f64 {
     2.0
@@ -699,10 +700,11 @@ pub struct UmrandungJson {
     /// Garnfarbe „#rrggbb“ (Standard schwarz)
     #[serde(default = "schwarz")]
     pub farbe: String,
-    /// Versatz der Linie nach innen in mm, 0 … 3 (Standard 0,3 – eigene Festlegung, am Kalibrierblatt V12 prüfen); bei
-    /// `aussen`: wie weit die Innenkante der Satinkante in der Fläche liegt
-    #[serde(default = "umrandung_einzug")]
-    pub einzug: f64,
+    /// Versatz der Linie nach innen in mm, 0 … 3; bei `aussen`: wie weit die Innenkante der Satinkante in der Fläche
+    /// liegt. Ohne Angabe (eigene Festlegung, Probestick 29.11.2026: Lücke zwischen Füllung und Satinkante auf Strick):
+    /// Lauf/Dreifach 0,3 mm; Satinkante 0,6 mm, auf Strick („Knit …“) 1,0 mm
+    #[serde(default)]
+    pub einzug: Option<f64>,
     /// Breite der Satinkante in mm, 0,5 … 10 (nur bei `art` satin; Standard 2 wie die Satinlinie). Die Kante ist ein Band
     /// um die Fläche, in Satinsäulen zerlegt wie „Satin automatisch“ (`satinflaeche`)
     #[serde(default = "umrandung_breite")]
@@ -1756,9 +1758,17 @@ pub struct DesignJson {
     /// Endpunkt (Standard: Sprung zurück zur Rahmenmitte)
     #[serde(default)]
     pub ende: Option<Ende>,
-    /// Closest Join: jedes Objekt ohne eigenen Einstich beginnt nahe dem vorigen Ende (nicht bei Schrift)
-    #[serde(default)]
+    /// Closest Join: jedes Objekt ohne eigenen Einstich beginnt nahe dem vorigen Ende (nicht bei Schrift). Standard
+    /// **an** (Nutzer 29.11.2026: kurze Fäden, die 185 schneidet nicht); das Original stickt ohne den Befehl „Closest
+    /// Join“ wie gezeichnet, seine Musterdesigns liegen aber zu 96 % auf dem kürzesten Weg (`Analyse_Teil3/16` §3a)
+    #[serde(default = "ja")]
     pub kuerzeste_verbindung: bool,
+    /// **Unterlage auf Strick** (eigene Erweiterung, Nutzer 29.11.2026): bei einem Strick-Stoff („Knit …“) bekommen
+    /// Flächen (Step, Füllmuster) ohne eigene Angabe `unterlage` eine Unterlage, damit sie sich nicht zusammenziehen
+    /// und keine Lücken zeigen. Das Original schaltet die Unterlage auf keinem Stoff selbst ein (Handbuch: „You may need
+    /// to add underlay“, `Analyse_Teil3/05`). Standard an
+    #[serde(default = "ja")]
+    pub unterlage_strick: bool,
     /// Transformation des ganzen Designs (um seine Mitte)
     #[serde(default)]
     pub transform: Option<Transformation>,

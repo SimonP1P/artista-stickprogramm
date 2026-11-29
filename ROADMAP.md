@@ -28,6 +28,9 @@ Ziel (Nutzer, 18.11.2026): eigene Digitalisier-Software nach dem Vorbild BERNINA
 - [ ] A6 **Applikationsvorlage drucken** (Schnittmuster 1:1) – ~½–1 Schritt
 - [ ] A7 **Kurzstiche** Tatami-Rand und Satin-Gruppen genau wie das Original (MOD1 0x10186ad0) – ~1 Schritt, niedrige Priorität
 - [ ] A8 **Eingesetzten Rahmen von der Maschine lesen** (W12) – ~1 Schritt Analyse; Gerätetest nur mit Zustimmung
+- [x] A1 erledigt 29.11.2026: Verlauf-Balken (Step 60 × 14 mm, 0,4 → 2,0 mm) unten auf dem Kalibrierblatt
+- [ ] A10 **Querlinie im breiten Satinbalken** (Probestick 29.11.2026): beim nächsten Test **Design-Datei speichern**
+  und mitschicken, dann nachrechnen (Nachbau zeigt keine Naht) – mit dem Nutzer beim nächsten Mal durchgehen
 - [ ] A9 **Kaputtes Objekt blockiert nicht mehr alles** (Nutzer 24.11.2026: ja, aber erst nach „los“): Kern überspringt
   ein Objekt, das nicht berechnet werden kann, und meldet es; Oberfläche markiert es rot, alles andere bleibt
   bearbeitbar (heute: ein Fehler → ganze Vorschau steht still, z. B. Knopfloch ohne Vorlagen) – ~1 Schritt
@@ -38,7 +41,11 @@ Ziel (Nutzer, 18.11.2026): eigene Digitalisier-Software nach dem Vorbild BERNINA
 - [x] C3 Mittel (22.11.): Applikation als Stichart (K1), Craft-Vorlagen ins Stichart-Menü (K2), Knopfloch per Klick (K3), ein Eintrag „Text“ (K4), Kreis/Rechteck ziehen (U2), Vorwahl Fläche/Umriss klarer (U1); JSON-Reiter bleibt (Nutzer)
 - [x] C4 Sprache (22.11.): deutsche Anzeigenamen für Rahmen, Stoffe, Garnkarten und Grundfarben, Erklärungen ohne Entwicklerspuren (`anwenderText`), Parameterkatalog deutsch; Farbcodes und JSON-Reiter bleiben (Nutzer)
 
-**B) Vor Ort an der Maschine** (Einzelheiten in der Tabelle „Vor Ort“ unten)
+**B) Vor Ort an der Maschine** (Einzelheiten in der Tabelle „Vor Ort“ unten; **Probestick 29.11.2026 ausgewertet**
+in `Analyse_Teil2/07` – geändert: kürzeste Verbindung Standard, Unterlage auf Strick, Umrandung 0,6/1,0 mm mit Edge
+Walk, Eingabefelder; alles in der neuen Testanleitung `Arbeitsdaten/geraetetests/Testtag_artista185.pdf`)
+- [ ] B12 **Nachtest Probestick** (V18–V20): Quadrat mit Satinkante auf Strick, kürzere Fäden, Step auf Strick mit
+  Unterlage, Satinbalken mit gespeicherter Datei
 - [ ] B1 Kalibrierblatt: V12 Verzug, V13 Vernähen, V14 Verlauf (braucht A1)
 - [ ] B2 Prüfmuster 1 und 2 (V4, V6)
 - [ ] B3 Applikation mit Herausfahren, Abdeckung 5,0 mm (V15)
@@ -298,9 +305,12 @@ Vorher jeweils die Zustimmung des Nutzers einholen (Regel 1a). Testprogramm: `Te
 | V12 | **Kalibrierblatt – Verzug (Zug-/Schubausgleich, Bericht 22 §1):** `stickprogramm/beispiele/kalibrierblatt.json` (im Programm „Öffnen“; 79 × 95 mm, großer Ovalrahmen 145 × 255, 4 Farben, ~4 400 Stiche) zweimal sticken: auf fester Webware (Stoff „Woven Medium Weight“) und auf Strick mit Vlies (im Programm Stoff auf „Knit Medium Weight“ stellen). Messen mit Messschieber oder Lineal: **Breite** der blauen Satinbalken quer und längs (Soll 1 / 2 / 4 / 8 mm) = Zug quer zur Stichrichtung; **Länge** der Balken (Soll 30 mm) = Schub; rotes **Quadrat** Breite × Höhe (Soll 30 × 30) und **Kreis** waagrecht/senkrecht (Soll Ø 30); **Lücken** zwischen roter Füllung und schwarzem Laufstich-Umriss (Stoff sichtbar?). Werte in eine Tabelle, Foto mit Lineal daneben | Person, Material (Webware, Strick + Vlies), Messschieber | ⬜ (vorbereitet 21.11.) |
 | V13 | **Vernähen hält?** (Bericht 22 §4; auf dem Kalibrierblatt aus V12): das Original vernäht mit 2 Stichen vor und zurück ≤ 1 mm statt der allgemein empfohlenen 3–4 Mikrostiche. Die 16 Sprungfäden vorn und hinten knapp abschneiden, Enden mit dem Daumen reiben (Strick: dehnen), optional waschen – lösen sich Fäden an den Buchstaben „A B C“ oder an den Balken? | Person, Schere (mit V12) | ⬜ (vorbereitet 21.11.) |
 | V6 | **Prüfmuster 2 – neue Sticharten** (`stickprogramm/beispiele/pruefmuster2.json`: Füllmuster Raute + Herz, Tatami-Kreis mit ausgesparter Schrift „Ab“, Applikation „Trim in Place“ mit Blanket, Blanket-Linie; 78 × 82 mm, 8 Farben) sticken und fotografieren: `START_STICKEN.bat Pruefmuster2_puffer.bin` – bei der Applikation nach der Platzierungslinie Stoff auflegen, nach der Schnittlinie zuschneiden | Person, Material (Stoff + Vlies + Applikationsstoff) | ⬜ (vorbereitet 20.11.) |
-| V14 | **Verlauf (Gradient Fill) aufs Kalibrierblatt** (Antwort des Nutzers 22.11.): ein Verlauf-Objekt wird noch in `kalibrierblatt.json` ergänzt. Prüfen: wirkt der Übergang gleichmäßig, wo wird er zu locker? | Person (mit V12) | ⬜ (vorzubereiten) |
+| V14 | **Verlauf (Gradient Fill) aufs Kalibrierblatt** (Antwort des Nutzers 22.11.): Verlauf-Balken unten auf `kalibrierblatt.json` (orange, 60 × 14 mm, 0,4 → 2,0 mm). Prüfen: wirkt der Übergang gleichmäßig, wo wird er zu locker? | Person (mit V12) | ⬜ (vorbereitet 29.11.) |
 | V15 | **Applikations-Probestück:** Abdeckung Satin 5,0 mm wie das Original (Bericht 12) – deckt sie die Stoffkante, franst nichts aus? **Herausfahren** (N14, Standard an): fährt der Rahmen vor jedem Halt 12 mm nach oben, hält er dort an, und lässt sich der Stoff so leichter auflegen und zuschneiden? Fährt er nach Start sauber zurück? (Abschalten zum Vergleich: Inspektor → X → „Herausfahren (Frame Out)“) | Person, Applikationsstoff, Schere | ⬜ |
 | V16 | **Stippling-Probe** (N13, Verfahren des Originals): Fläche ca. 60 × 40 mm mit Stippling 2,0 / 3,0 mm auf Webware mit Vlies – liegen die Schlaufen ruhig, bleibt die Linie im Umriss (Randabstand 0,5 · s eigene Festlegung)? | Person, Stoff + Vlies | ⬜ |
+| V18 | **Umrandung auf Strick** (Probestick 29.11.2026): Quadrat Step 30 mm mit Satinkante (Häkchen „Umrandung“), Stoff „Strick, mittel“ – liegt die Kante jetzt ohne dunkle Lücke an der Füllung? Foto | Person, Strick + Vlies | ⬜ |
+| V19 | **Kürzere Fäden + Unterlage auf Strick**: Design mit mehreren getrennten Teilen (Balken, Kasten) – sind die Fäden zwischen den Teilen kurz? Step-Fläche auf Strick mit Haken „Unterlage auf Strick“ an und aus – Rillen/Lücken weg? Foto | Person, Strick + Vlies | ⬜ |
+| V20 | **Satinbalken 4 mm** nochmal sticken und die **Design-Datei speichern** – ist die Querlinie wieder da? | Person | ⬜ |
 | V17 | **Übertragen, dann „Start“** (Nutzer 22.11.2026): ein Design übertragen, das Fenster zeigt „Übertragen.“ und „Start“. Erst **1 Minute**, dann **5 Minuten** warten und „Start“ drücken – übernimmt die Maschine das Design und fährt der Rahmen in die Startlage? Zeigt das Display während des Wartens etwas Ungewöhnliches? Einmal „Abbrechen“ statt „Start“: Display normal, nichts gestickt? (Bisher immer 0x08 direkt nach dem Zurücklesen; ob die Maschine im PC-Modus eine Wartezeit begrenzt, ist nicht bekannt.) | Person an der Maschine | ⬜ |
 
 ## Neue Erkenntnisse, die die Roadmap ändern (19.11.2026)

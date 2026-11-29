@@ -3,6 +3,8 @@
   "rahmen": "artista 130 x 100 Rotated",
   "stoff": "Terry Heavy Weight",
   "einstellungen": {"satin": {"auto_spacing": false, "zugausgleich": 0.35}, "unterlage": {"rand": 0.4}},
+  "kuerzeste_verbindung": false,
+  "unterlage_strick": false,
   "objekte": [
     {"art": "tatami", "farbe": "#884400", "winkel": 135,
      "umriss": {"kreis": {"mitte": [-30, 0], "radius": 20}}},

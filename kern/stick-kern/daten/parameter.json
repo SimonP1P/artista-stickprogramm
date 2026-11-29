@@ -3385,7 +3385,7 @@
    ],
    "werte": [],
    "stoff": false,
-   "quelle": "Vorschlag (eigene Festlegung) – am Kalibrierblatt (Vor Ort V12) prüfen",
+   "quelle": "Vorschlag (eigene Festlegung) – Lauf/Dreifach 0,3 mm; Satinkante 0,6 mm, auf Strick 1,0 mm (Probestick 29.11.2026); am Kalibrierblatt (Vor Ort V12) prüfen",
    "modus": "experte"
   },
   {
@@ -3555,12 +3555,29 @@
    "json_design": "kuerzeste_verbindung",
    "json_objekt": null,
    "einheit": "an/aus",
-   "standard": false,
+   "standard": true,
    "bereich": null,
    "werte": [],
    "stoff": false,
-   "quelle": "MOD1 ResequenceByClosestJoin 0x1006d0c0, GEOMETRY FindExitEntry (hoch); im Original Option von Resequence und Auto Digitizer, sonst „wie digitalisiert“ (Messung Analyse_Teil3/16_reihenfolge.md)",
+   "quelle": "MOD1 ResequenceByClosestJoin 0x1006d0c0, GEOMETRY FindExitEntry (hoch); im Original Option von Resequence und Auto Digitizer, sonst „wie digitalisiert“ (Messung Analyse_Teil3/16_reihenfolge.md); Standard an = Wunsch Nutzer 29.11.2026 (Musterdesigns zu 96 % auf dem kürzesten Weg)",
    "modus": "experte"
+  },
+  {
+   "id": "design.unterlage_strick",
+   "gruppe": "Reihenfolge",
+   "name": "Unterlage auf Strick",
+   "wirkung": "bei Strick-Stoffen bekommen Flächen (Step, Füllmuster) ohne eigene Angabe eine Unterlage – gegen Zusammenziehen und Lücken",
+   "ebene": "design",
+   "gilt_fuer": [],
+   "json_design": "unterlage_strick",
+   "json_objekt": null,
+   "einheit": "an/aus",
+   "standard": true,
+   "bereich": null,
+   "werte": [],
+   "stoff": false,
+   "quelle": "Vorschlag (eigene Festlegung) (Probestick 29.11.2026); Original: keine Auto-Unterlage auf Stoffen (Analyse_Teil3/05)",
+   "modus": "einfach"
   },
   {
    "id": "objekt.einstich",

@@ -15,6 +15,17 @@ Pflege: Claude Code trägt hier bei jeder Kern-Änderung, die die Oberfläche be
 
 ---
 
+## 29.11.2026 – Nach dem Probestick: kürzere Fäden, Unterlage auf Strick, Umrandung, Eingabefelder, Commit (folgt)
+- **`kuerzeste_verbindung` Standard jetzt `true`** (Feld fehlt = an). Die Oberfläche zeigt den Haken an, solange das
+  Feld nicht `false` ist (Inspektor Design angepasst).
+- Neues Design-Feld **`unterlage_strick`** (Standard `true`): bei Strick-Stoffen bekommen Flächen (`tatami`, `muster`)
+  ohne eigene `unterlage` eine Unterlage. Einfacher Modus: Häkchen mit Erklärung unter der Stoffwahl (Schritt 1),
+  Experte: Inspektor Design.
+- **`umrandung.einzug` ohne Angabe** jetzt je Art und Stoff: Lauf/Dreifach 0,3 mm, Satinkante 0,6 mm, auf Strick
+  1,0 mm; Satinkante mit Edge-Walk-Unterlage. Im Schema ist `einzug` jetzt optional (kein fester Standard mehr).
+- Oberfläche: Eingabefelder im hellen Modus weiß mit klarem Rand, gesperrte Felder grau mit blasser Schrift;
+  `autocomplete="off"` für alle Felder (leerer weißer Vorschlagskasten unter WebView2).
+
 ## 25.11.2026 – Hinweis „zu breit für Satin“, Auswahl beim Abspielen umrandet (Rückmeldung Nutzer), Commit b842a78
 - Neue Hinweisart **`spruenge_im_objekt`** in `design_berechnen.hinweise`: ein Objekt (nicht Schrift, nicht fremde
   Stichdaten) hat viele Stiche über 12,7 mm, die als Sprünge übersprungen werden (Auto Jump) – typisch eine zu breite

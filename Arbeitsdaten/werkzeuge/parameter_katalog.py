@@ -289,7 +289,8 @@ P('objekt.umrandung.art', G, 'Umrandung: Stichart', 'Lauf (dünn), Dreifach (kr�
   quelle=QU + '; ' + V)
 P('objekt.umrandung.einzug', G, 'Umrandung: nach innen', 'Versatz der Linie in die Fläche, damit nach dem Sticken '
   'keine Lücke zur Füllung bleibt', ebene='objekt', gilt=FL, o='umrandung.einzug', einheit='mm', std=0.3,
-  bereich=[0, 3], quelle=V + ' – am Kalibrierblatt (Vor Ort V12) prüfen')
+  bereich=[0, 3], quelle=V + ' – Lauf/Dreifach 0,3 mm; Satinkante 0,6 mm, auf Strick 1,0 mm (Probestick '
+  '29.11.2026); am Kalibrierblatt (Vor Ort V12) prüfen')
 P('objekt.umrandung.breite', G, 'Umrandung: Breite der Satinkante', 'nur bei Stichart Satinkante', ebene='objekt',
   gilt=FL, o='umrandung.breite', einheit='mm', std=2.0, bereich=[0.5, 10], quelle='wie Satinlinie (Standard 2 mm)')
 P('objekt.umrandung.breite_anteil', G, 'Umrandung: Breite in % der Buchstabenhöhe', 'nur Text/Monogramm mit '
@@ -313,9 +314,14 @@ G = 'Reihenfolge'
 Q = 'Analyse_Teil3/16_reihenfolge.md'
 P('design.kuerzeste_verbindung', G, 'Kürzeste Verbindung',
   'jedes Objekt ohne eigenen Einstich beginnt am Punkt nächst dem vorigen Ende (Linien umgedreht, geschlossene Formen '
-  'gedreht; Schrift ausgenommen)', d='kuerzeste_verbindung', einheit='an/aus', std=False,
+  'gedreht; Schrift ausgenommen)', d='kuerzeste_verbindung', einheit='an/aus', std=True,
   quelle='MOD1 ResequenceByClosestJoin 0x1006d0c0, GEOMETRY FindExitEntry (hoch); im Original Option von Resequence '
-  'und Auto Digitizer, sonst „wie digitalisiert“ (Messung ' + Q + ')')
+  'und Auto Digitizer, sonst „wie digitalisiert“ (Messung ' + Q + '); Standard an = Wunsch Nutzer 29.11.2026 '
+  '(Musterdesigns zu 96 % auf dem kürzesten Weg)')
+P('design.unterlage_strick', G, 'Unterlage auf Strick',
+  'bei Strick-Stoffen bekommen Flächen (Step, Füllmuster) ohne eigene Angabe eine Unterlage – gegen Zusammenziehen '
+  'und Lücken', d='unterlage_strick', einheit='an/aus', std=True,
+  quelle=V + ' (Probestick 29.11.2026); Original: keine Auto-Unterlage auf Stoffen (Analyse_Teil3/05)', modus='einfach')
 P('objekt.einstich', G, 'Einstich (entry point)', 'Objekt beginnt hier bzw. am nächsten Punkt der Form', ebene='objekt',
   gilt=ALLE, o='einstich', einheit='mm [x, y]', std=None,
   quelle='Handbuch Kap. 7/14 (entry point, Reshape); Umsetzung je Objektart eigene Festlegung (' + Q + ')')

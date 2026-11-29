@@ -1298,6 +1298,12 @@ pub struct Design {
 /// angenommen): das Original kennt keine automatische Umrandung; der Wert liegt zwischen dem Zugausgleich der Stoffe
 /// (0,20–0,25 mm) und der Überlappung der Satinsäulen (0,3 mm). Am Gerät mit dem Kalibrierblatt (Vor Ort V12) prüfen.
 pub const UMRANDUNG_EINZUG: f64 = 0.3;
+/// Überlapp der **Satinkante** mit der Fläche (Innenkante so weit in der Fläche), wenn `einzug` fehlt. **Eigene
+/// Festlegung** nach dem Probestick vom 29.11.2026 (Quadrat Step + Satinkante auf Strick: dunkle Lücke zwischen
+/// Füllung und Kante): 0,6 mm, auf Strick 1,0 mm. Dazu Edge-Walk-Unterlage unter der Kante, die den Rand der Füllung
+/// festhält, bevor der Satin darüber geht.
+pub const UMRANDUNG_EINZUG_SATIN: f64 = 0.6;
+pub const UMRANDUNG_EINZUG_SATIN_STRICK: f64 = 1.0;
 /// Schmalste Satinkante bei Breite in Prozent der Buchstabenhöhe (mm): schmaler wird die Umrandung eine kräftige Linie
 /// (Dreifach) – wie EasyStitch schmale Formen nicht zu Satin, sondern zu Linien macht (`Analyse/code/10` §C, dort
 /// unter 2 mm). Der Wert 1 mm ist **eigene Festlegung** (Satin um kleine Buchstaben wird sonst ein Stichgewirr, Nutzer
@@ -1396,6 +1402,26 @@ impl Design {
             })
             .collect::<Result<_, _>>()?;
 
+        // Unterlage auf Strick (eigene Erweiterung, `format::DesignJson::unterlage_strick`): Flächen ohne eigene
+        // Angabe bekommen eine Unterlage
+        let roh: Vec<ObjektJson> = if d.unterlage_strick && d.stoff.starts_with("Knit") {
+            roh.into_iter()
+                .map(|o| match o {
+                    ObjektJson::Tatami(mut t) => {
+                        t.unterlage.get_or_insert(true);
+                        ObjektJson::Tatami(t)
+                    }
+                    ObjektJson::Muster(mut m) => {
+                        m.unterlage.get_or_insert(true);
+                        ObjektJson::Muster(m)
+                    }
+                    x => x,
+                })
+                .collect()
+        } else {
+            roh
+        };
+
         // Prüfungen, die das Format allein nicht ausdrückt
         for (i, o) in roh.iter().enumerate() {
             let wo = format!("Objekt {}", i + 1);
@@ -1459,7 +1485,12 @@ impl Design {
                 doppellauf.insert(i);
             }
             if let Some(u) = &g.umrandung {
-                if !(0.0..=3.0).contains(&u.einzug) {
+                let einzug = u.einzug.unwrap_or(match u.art {
+                    crate::format::UmrandungArt::Satin if d.stoff.starts_with("Knit") => UMRANDUNG_EINZUG_SATIN_STRICK,
+                    crate::format::UmrandungArt::Satin => UMRANDUNG_EINZUG_SATIN,
+                    _ => UMRANDUNG_EINZUG,
+                });
+                if !(0.0..=3.0).contains(&einzug) {
                     return Err(format!("{wo}: umrandung: einzug zwischen 0 und 3 mm"));
                 }
                 if !(0.5..=10.0).contains(&u.breite) {
@@ -1478,7 +1509,7 @@ impl Design {
                     Umrandung {
                         art: u.art,
                         farbe: u.farbe.clone(),
-                        einzug: u.einzug,
+                        einzug,
                         breite: u.breite,
                         breite_anteil: u.breite_anteil,
                         aussen: u.aussen,
@@ -1870,6 +1901,8 @@ impl Design {
                 Umrandung {
                     art: crate::format::UmrandungArt::Dreifach,
                     laenge: u.laenge.or(Some((hoehe * UMRANDUNG_LINIE_ANTEIL).clamp(1.0, 2.5))),
+                    // Linie statt Satinkante: Versatz wie bei Linien, sonst wandert sie in schmale Striche
+                    einzug: u.einzug.min(UMRANDUNG_EINZUG),
                     ..u.clone()
                 }
             } else {
@@ -2828,7 +2861,8 @@ fn umrandung_satin(umriss: Linie, loecher: Vec<Linie>, u: &Umrandung, name: &str
                     art: ObjektArt::Satin {
                         seite_a: x.seite_a.clone(),
                         seite_b: x.seite_b.clone(),
-                        unterlage: Unterlage::Auto,
+                        // Edge Walk hält den Rand der Füllung fest (eigene Festlegung, siehe UMRANDUNG_EINZUG_SATIN)
+                        unterlage: Unterlage::Arten(vec!["edge_walk".into()]),
                         optionen: SatinOptionen::default(),
                     },
                 })
@@ -3593,7 +3627,7 @@ mod tests {
         let d = Design::aus_json(
             r##"{"objekte": [{"art": "tatami", "umriss": {"rechteck": {"mitte": [0, 0], "breite": 20, "hoehe": 20}},
                 "loecher": [{"rechteck": {"mitte": [0, 0], "breite": 8, "hoehe": 8}}],
-                "umrandung": {"art": "satin", "breite": 3, "aussen": true}}]}"##,
+                "umrandung": {"art": "satin", "breite": 3, "aussen": true, "einzug": 0.3}}]}"##,
         )
         .unwrap();
         let (obj, ..) = d.aufgeloest_mit_herkunft().unwrap();
@@ -3818,7 +3852,7 @@ mod tests {
     /// Ein-/Ausstich je Objekt und Closest Join (ROADMAP 4b.5, `ein_ausstich`)
     #[test]
     fn ein_ausstich_und_kuerzeste_verbindung() {
-        let json = r##"{"ende": "letzter_stich", "objekte": [
+        let json = r##"{"ende": "letzter_stich", "kuerzeste_verbindung": false, "objekte": [
             {"art": "lauf", "punkte": [[0, 0], [20, 0]]},
             {"art": "lauf", "punkte": [[50, 0], [25, 0]]},
             {"art": "lauf", "geschlossen": true, "punkte": [[30, 10], [40, 10], [40, 20], [30, 20]]}
@@ -3827,7 +3861,7 @@ mod tests {
         // wie gezeichnet: 0 → 20, Sprung nach 50, zurück bis 25, Sprung zur Ecke (30, 10)
         assert!(st.iter().any(|q| abstand(*q, p(50.0, 0.0)) < 0.01));
         let (weg_k, st_k) = spruenge_und_stiche(
-            &Design::aus_json(&json.replace(r#""objekte""#, r#""kuerzeste_verbindung": true, "objekte""#)).unwrap(),
+            &Design::aus_json(&json.replace(r#""kuerzeste_verbindung": false"#, r#""kuerzeste_verbindung": true"#)).unwrap(),
         );
         assert!(
             weg_k < weg - 20.0,

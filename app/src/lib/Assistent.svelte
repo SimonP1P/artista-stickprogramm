@@ -426,6 +426,15 @@
           </label>
         {/each}
       </div>
+      <label class="opt" style="margin-top:12px; align-items:flex-start">
+        <input type="checkbox" checked={arbeit.design.unterlage_strick !== false} onchange={(ev) => arbeit.aendern((d) => (d.unterlage_strick = (ev.currentTarget as HTMLInputElement).checked))} style="width:16px; height:16px; margin-top:2px; accent-color:var(--color-accent)" />
+        <span style="display:flex; flex-direction:column; min-width:0">
+          <b style="font-weight:500">Unterlage auf Strick</b>
+          <span class="mut small">Bei Strickstoffen (T-Shirt, Pulli) bekommen Flächen zuerst eine lockere Unterlage. Sie hält den
+            dehnbaren Stoff fest, damit die Fläche sich nicht zusammenzieht und keine Lücken oder Rillen zeigt. Kostet etwas
+            mehr Stiche. Wirkt nur, wenn oben ein Strickstoff gewählt ist.</span>
+        </span>
+      </label>
       <div class="note" style="margin-top:12px">
         <b style="font-weight:500">Material-Tipp:</b> fester Stoff oder passendes Vlies –
         Abreißvlies, bei dehnbarem Stoff Schneide- oder Bügelvlies; bei Frottee zusätzlich wasserlösliche Folie oben.
