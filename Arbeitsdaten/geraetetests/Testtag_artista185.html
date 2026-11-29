@@ -78,7 +78,7 @@ body{font-size:11.5pt}
 .fortschritt,#status,body::before{display:none!important}
 h1{font-size:24pt}
 .karte{border:1px solid #bfc6c2;padding:12px 14px;gap:8px;break-inside:auto}
-.kopf,.ziel,.frage,tr,ul.haken li{break-inside:avoid}
+.kopf,.ziel,.frage,tr,ul.haken li,.regeln,.hinweis,.neu{break-inside:avoid}
 .kopf{break-after:avoid}
 ul.haken label{padding:3px 4px}
 ul.haken input{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -87,6 +87,11 @@ input[type=text]::placeholder,textarea::placeholder{color:#a9b1ad}
 textarea{min-height:70px;border:1px solid #9aa39f;border-radius:4px;resize:none}
 .tag,.regeln,code{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .spaeter{break-before:auto}
+.hinweis{border:2px solid var(--danger);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.hinweis b.t{color:var(--danger);font-family:var(--f-head);font-size:1.25rem}
+.hinweis ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:4px}
+.neu{background:var(--accent-soft);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.neu ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:3px}
 </style>
 
 <div class="wrap">
@@ -102,11 +107,36 @@ textarea{min-height:70px;border:1px solid #9aa39f;border-radius:4px;resize:none}
     <span class="zahl" id="zahl">0 / 0</span>
   </div>
 
+  <div class="hinweis">
+    <p><b class="t">Zuerst: Unterfaden kommt oben raus</b></p>
+    <p><b>Problem (letzter Test):</b> Am Rand der gelben Fläche waren oben kleine <b>schwarze Pünktchen</b> zu sehen. Das ist der Unterfaden, der nach oben gezogen wird. Das liegt an der Maschine, nicht am Programm: der Oberfaden zieht zu stark oder der Unterfaden läuft zu locker.</p>
+    <p><b>Lösung, der Reihe nach probieren:</b></p>
+    <ol>
+      <li><b>Oberfaden neu einfädeln</b>, dabei den Nähfuß <b>oben</b> lassen, damit der Faden richtig zwischen die Spannungsscheiben rutscht.</li>
+      <li><b>Spule prüfen:</b> richtig herum eingelegt, sauber aufgewickelt, Stick-Unterfaden (dünner Unterfaden, z. B. Bobbinfil) statt Nähgarn.</li>
+      <li><b>Unterfaden durch das Loch im „Fingerchen“</b> der Spulenkapsel führen. Das macht den Unterfaden straffer und ist bei Bernina für Stickerei vorgesehen (siehe Anleitung der Maschine).</li>
+      <li><b>Oberfadenspannung</b> an der Maschine <b>1–2 Stufen lockerer</b> stellen.</li>
+      <li><b>Probe:</b> einen Satinbalken sticken und den Stoff umdrehen. Richtig ist es, wenn hinten in der Mitte etwa <b>ein Drittel</b> Unterfaden zu sehen ist und links und rechts davon Oberfaden. Oben darf kein Unterfaden zu sehen sein.</li>
+    </ol>
+  </div>
+
+  <div class="neu">
+    <p><b>Was seit dem letzten Test geändert wurde</b> (Danke für die Fotos!)</p>
+    <ul>
+      <li><b>Kürzere Fäden:</b> Jedes Teil beginnt jetzt dort, wo das vorige aufgehört hat. Die langen Fäden quer zur Kastenecke sollten weg sein.</li>
+      <li><b>Unterlage auf Strick:</b> Neuer Haken in Schritt 1 unter dem Stoff (Standard an). Flächen auf Strickstoff bekommen zuerst eine Unterlage, damit keine Rillen und Lücken entstehen.</li>
+      <li><b>Umrandung:</b> Die Satinkante greift weiter in die Fläche (auf Strick 1 mm) und hat eine eigene Unterlage. Keine dunkle Lücke mehr zwischen Füllung und Kante.</li>
+      <li><b>Eingabefelder</b> sind jetzt weiß (vorher sahen sie gesperrt aus), der leere weiße Kasten unter Zahlenfeldern sollte weg sein.</li>
+      <li><b>Kalibrierblatt</b> hat unten einen orangen <b>Verlauf</b>-Balken dazubekommen.</li>
+      <li>Das Display ist während der Übertragung leer. Das ist normal.</li>
+    </ul>
+  </div>
+
   <div class="regeln">
     <p><b>Drei Regeln für jeden Test</b></p>
     <p>1. Beim Übertragen: <b>Nadel oben, Hände weg</b> vom Rahmen. Der Rahmen kann sich bewegen.</p>
     <p>2. Immer mit <b>Vlies</b> sticken, immer <b>Stickgarn</b> (kein Nähgarn).</p>
-    <p>3. Nach jedem Stick <b>ein Foto</b> mit Lineal daneben, von oben, gutes Licht. Wenn etwas komisch aussieht, Foto vom Display.</p>
+    <p>3. Nach jedem Stick <b>ein Foto</b> mit Lineal daneben, von oben, gutes Licht. Wenn etwas komisch aussieht, Foto vom Display. <b>Neu:</b> Bei eigenen Designs vor dem Übertragen <b>Datei → Speichern</b> und die Datei mitschicken.</p>
   </div>
 
   <main id="liste" style="display:flex;flex-direction:column;gap:20px"></main>
@@ -117,7 +147,7 @@ textarea{min-height:70px;border:1px solid #9aa39f;border-radius:4px;resize:none}
     <div id="spaeter" style="display:flex;flex-direction:column;gap:14px"></div>
   </section>
 
-  <footer>Stand 23.11.2026 · alle Tests im großen Ovalrahmen 145 × 255 · Quelle: ROADMAP.md, Tabelle „Vor Ort“ (V2–V17). Dateien liegen im Projektordner unter <code>stickprogramm/beispiele/</code>.</footer>
+  <footer>Stand 29.11.2026 · alle Tests im großen Ovalrahmen 145 × 255, außer Test 3 (kleiner Rahmen 50 × 72) · Quelle: ROADMAP.md, Tabelle „Vor Ort“ (V2–V20). Dateien liegen im Projektordner unter <code>stickprogramm/beispiele/</code>.</footer>
 </div>
 
 <script>
@@ -127,26 +157,55 @@ const TESTS = [
     ziel:"Alles, was für den ganzen Tag gebraucht wird.",
     schritte:[
       "Feste Webware (z. B. Baumwolle, Leinen): mindestens 4 Stücke, je etwa 30 × 40 cm (der Ovalrahmen ist groß)",
-      "Strickstoff (T-Shirt-Stoff): 3 Stücke, je etwa 30 × 40 cm",
+      "Strickstoff (T-Shirt-Stoff): 4 Stücke, je etwa 30 × 40 cm",
       "Stickvlies (Abreiß- oder Schneidvlies), genug für alle Stücke",
       "Applikationsstoff in einer anderen Farbe, etwa 10 × 10 cm",
       "Stickgarn in mindestens 4 gut unterscheidbaren Farben, dazu Unterfaden",
       "Messschieber oder gutes Lineal (mm), kleine spitze Schere, Handy für Fotos",
-      "Großer Ovalrahmen (145 × 255 mm) liegt bereit. Der kleine Rahmen 5 × 7 cm wird heute nicht gebraucht"
+      "Großer Ovalrahmen (145 × 255 mm) und kleiner Rahmen (50 × 72 mm) liegen bereit"
     ]},
   { nr:"1", titel:"Programm installieren und Testdateien holen", tags:["PC","Fernwartung"],
     ziel:"Das Programm kommt als Installer von GitHub. Ein Update ist genauso: einfach die neuere setup.exe darüber installieren.",
     schritte:[
       "Im Browser (bei GitHub angemeldet) <code>github.com/SimonP1P/artista-stickprogramm/releases</code> öffnen",
-      "Beim neuesten Eintrag unter „Assets“ die Datei <code>…_x64-setup.exe</code> herunterladen (nicht die .msi)",
+      "Beim neuesten Eintrag (<b>Version 0.1.4 oder höher</b>) unter „Assets“ die Datei <code>…_x64-setup.exe</code> herunterladen (nicht die .msi)",
       "Doppelklick. Bei „Der Computer wurde durch Windows geschützt“: „Weitere Informationen“ → „Trotzdem ausführen“, dann installieren",
       "„Artista Stickprogramm“ aus dem Startmenü starten",
-      "Kurz prüfen: Text anlegen → sind Stick-Alphabete da? Schritt 3 → sind Garnkarten da?",
+      "Kurz prüfen: Text anlegen → sind Stick-Alphabete da? Schritt 3 → sind Garnkarten da? Schritt 1 → steht unter dem Stoff der Haken „Unterlage auf Strick“?",
       "Testdateien holen: im Projektordner <code>git pull</code> ausführen (die Beispiele unter <code>stickprogramm\\beispiele</code> sind nicht im Installer)",
       "Maschine einschalten, Stickmodul dran, PC-Kabel an COM3"
     ],
     notiz:true},
-  { nr:"2", titel:"Übertragen, dann „Start“", tags:["V17","V2/V3","wichtig"],
+  { nr:"2", titel:"Nachtest auf Strick: Umrandung, Unterlage, kurze Fäden", tags:["V18","V19","neu","wichtig"],
+    ziel:"Prüft die Änderungen nach dem letzten Test auf einem Stück: Quadrat A mit grauer Satinkante, Quadrat B mit Unterlage, Quadrat C ohne Unterlage, drei Satinbalken in einem Kasten.",
+    schritte:[
+      "Strickstoff mit Vlies in den großen Ovalrahmen (beim Einspannen nicht dehnen)",
+      "Datei → Öffnen → <code>"+BSP+"nachtest_strick.json</code> (etwa 82 × 72 mm, 2 Farben: Rot, dann Grau für die Kante)",
+      "In Schritt 1 nachsehen: Stoff steht auf <b>„Strick / Jersey, mittel“</b> und der Haken <b>„Unterlage auf Strick“</b> ist an",
+      "Übertragen → „Start“ → sticken, beim Farbwechsel graues Garn einfädeln",
+      "<b>Quadrat A:</b> liegt die graue Kante überall direkt an der roten Fläche, ohne dunkle Linie dazwischen?",
+      "<b>Quadrat B gegen C:</b> B (mit Unterlage) sollte dichter und glatter aussehen als C (ohne). Sind bei C Rillen oder Lücken zu sehen?",
+      "<b>Balken und Kasten:</b> sind die Fäden zwischen den Balken und zum Kasten jetzt kurz? (Zwischen den Quadraten können noch lange Fäden sein, das ist bekannt)",
+      "Querlinie im breiten Balken (4 mm) wie beim letzten Mal?",
+      "Foto von oben mit Lineal, eins von schräg, eins von der Rückseite"
+    ],
+    fragen:[
+      ["Quadrat A: Lücke zwischen Kante und Fläche?","keine / wo und wie breit"],
+      ["Quadrat B (mit Unterlage) besser als C (ohne)?","ja / nein / kein Unterschied"],
+      ["Fäden zwischen Balken und Kasten kurz?","ja / nein, welche"],
+      ["Querlinie im 4-mm-Balken?","ja / nein"]
+    ]},
+  { nr:"3", titel:"Satinbalken wie beim letzten Mal, mit Datei", tags:["V20","kleiner Rahmen"],
+    ziel:"Beim letzten Test hatte der breite Balken eine Querlinie. Ohne die Design-Datei lässt sich das nicht nachrechnen. Diesmal wird die Datei gespeichert.",
+    schritte:[
+      "Feste Webware mit Vlies in den <b>kleinen Rahmen 50 × 72</b>",
+      "Datei → Neu, in Schritt 1 den kleinen Rahmen wählen, dann <b>genauso zeichnen wie beim letzten Mal</b>: drei Satinbalken, ein Kasten drumherum, ein Balken in zweiter Farbe daneben",
+      "<b>Datei → Speichern</b> (z. B. <code>satinbalken.json</code>), Datei an Simon schicken",
+      "Übertragen → „Start“ → sticken",
+      "Foto mit Lineal, auch vom Bildschirm (Ansicht „Stiche“)"
+    ],
+    fragen:[["Querlinie im breiten Balken wieder da?","ja / nein"],["Dateiname der gespeicherten Datei","z. B. satinbalken.json"]]},
+  { nr:"4", titel:"Übertragen, dann „Start“", tags:["V17","V2/V3","wichtig"],
     ziel:"Wartet die Maschine, bis im Programm „Start“ gedrückt wird? Und zeigt das Display die Garnfarben und das Bild?",
     schritte:[
       "Stoff mit Vlies in den großen Ovalrahmen spannen und an der Maschine einsetzen",
@@ -166,12 +225,12 @@ const TESTS = [
       ["Ist das kleine Bild des Designs zu sehen?","ja / nein"],
       ["Nach „Abbrechen“: Display normal?","ja / nein / was war zu sehen"]
     ]},
-  { nr:"3", titel:"Kalibrierblatt auf Webware", tags:["V12","V13","Messen"],
+  { nr:"5", titel:"Kalibrierblatt auf Webware", tags:["V12","V13","V14","Messen"],
     ziel:"Wie stark zieht sich der Stoff beim Sticken zusammen? Daraus stellen wir den Zugausgleich ein.",
     schritte:[
       "Feste Webware mit Vlies straff in den großen Ovalrahmen",
-      "Datei → Öffnen → <code>"+BSP+"kalibrierblatt.json</code> (79 × 95 mm, 4 Farben, etwa 4 400 Stiche)",
-      "Schritt 1: Stoff auf <b>„Woven Medium Weight“</b> lassen",
+      "Datei → Öffnen → <code>"+BSP+"kalibrierblatt.json</code> (79 × 121 mm, 5 Farben, etwa 5 000 Stiche; unten neu ein oranger Verlauf-Balken)",
+      "Schritt 1: Stoff auf <b>„Gewebe, mittel“</b> lassen",
       "Übertragen → „Start“ → sticken, bei jedem Farbwechsel Garn wechseln",
       "Stoff im Rahmen lassen, bis gemessen ist (dann verzieht er sich nicht)",
       "Messen und unten eintragen (in mm, eine Nachkommastelle reicht)",
@@ -179,8 +238,9 @@ const TESTS = [
       "Foto mit Lineal daneben"
     ],
     mess:"web",
-    fragen:[["Lücken zwischen roter Füllung und schwarzem Umriss?","keine / wo und wie breit"]]},
-  { nr:"4", titel:"Vernähen hält? (am Blatt aus Test 3)", tags:["V13"],
+    fragen:[["Lücken zwischen roter Füllung und schwarzem Umriss?","keine / wo und wie breit"],
+      ["Oranger Verlauf-Balken: wirkt der Übergang von dicht nach locker gleichmäßig? Ab wo zu locker?","eigene Worte"]]},
+  { nr:"6", titel:"Vernähen hält? (am Blatt aus Test 5)", tags:["V13"],
     ziel:"Lösen sich Fäden, wenn man Sprungfäden abschneidet und am Stoff reibt?",
     schritte:[
       "Stoff aus dem Rahmen nehmen",
@@ -189,17 +249,17 @@ const TESTS = [
       "Optional: Stück waschen und noch einmal ansehen"
     ],
     fragen:[["Hat sich irgendwo ein Faden gelöst?","nein / wo"]]},
-  { nr:"5", titel:"Kalibrierblatt auf Strick", tags:["V12","Messen"],
-    ziel:"Dasselbe wie Test 3, aber auf dehnbarem Stoff.",
+  { nr:"7", titel:"Kalibrierblatt auf Strick", tags:["V12","Messen"],
+    ziel:"Dasselbe wie Test 5, aber auf dehnbarem Stoff.",
     schritte:[
       "Strickstoff mit Vlies einspannen (nicht dehnen beim Einspannen)",
-      "Kalibrierblatt wieder öffnen, in Schritt 1 Stoff auf <b>„Knit Medium Weight“</b> stellen",
+      "Kalibrierblatt wieder öffnen, in Schritt 1 Stoff auf <b>„Strick / Jersey, mittel“</b> stellen (Haken „Unterlage auf Strick“ an lassen)",
       "Übertragen → „Start“ → sticken",
-      "Messen wie in Test 3 und unten eintragen, Foto mit Lineal"
+      "Messen wie in Test 5 und unten eintragen, Foto mit Lineal"
     ],
     mess:"strick",
     fragen:[["Lücken zwischen roter Füllung und schwarzem Umriss?","keine / wo und wie breit"]]},
-  { nr:"6", titel:"Prüfmuster 1", tags:["V4"],
+  { nr:"8", titel:"Prüfmuster 1", tags:["V4"],
     ziel:"Alle Grund-Sticharten auf einem Stück: Satin in fünf Breiten, Tatami, Laufstich, Dreifachstich, Schrift „Abc“.",
     schritte:[
       "Feste Webware mit Vlies, großer Ovalrahmen",
@@ -208,7 +268,7 @@ const TESTS = [
       "Foto mit Lineal"
     ],
     fragen:[["Wie sieht es aus? Satin glatt, Tatami ohne Lücken, Schrift lesbar?","eigene Worte"]]},
-  { nr:"7", titel:"Prüfmuster 2 mit Applikation", tags:["V6","V15"],
+  { nr:"9", titel:"Prüfmuster 2 mit Applikation", tags:["V6","V15"],
     ziel:"Neue Sticharten: Füllmuster Raute und Herz, ausgesparte Schrift, Blanket-Stich und eine Applikation. Bei der Applikation fährt der Rahmen jetzt vor jedem Halt 12 mm nach oben, damit man leichter an den Stoff kommt.",
     schritte:[
       "Feste Webware mit Vlies, großer Ovalrahmen",
@@ -225,7 +285,7 @@ const TESTS = [
       ["Auflegen und Zuschneiden dadurch leichter?","ja / nein / egal"],
       ["Satinrand deckt die Kante?","ja / nein, wo nicht"]
     ]},
-  { nr:"8", titel:"Knopflöcher", tags:["V9"],
+  { nr:"10", titel:"Knopflöcher", tags:["V9"],
     ziel:"Alle 9 Knopflocharten, dazu 2 in einer Fläche eingearbeitet.",
     schritte:[
       "Feste Webware mit Vlies, großer Ovalrahmen",
@@ -235,7 +295,7 @@ const TESTS = [
       "Foto"
     ],
     fragen:[["Raupen dicht genug, Riegel fest, Fläche am Schlitz sauber?","eigene Worte"]]},
-  { nr:"9", titel:"Blume aus einer Zeichnung (SVG)", tags:["V8"],
+  { nr:"11", titel:"Blume aus einer Zeichnung (SVG)", tags:["V8"],
     ziel:"Eine Zeichnung aus Inkscape wird automatisch in Stiche umgewandelt.",
     schritte:[
       "Feste Webware mit Vlies, großer Ovalrahmen",
@@ -245,7 +305,7 @@ const TESTS = [
       "Foto"
     ],
     fragen:[["Passen Flächen und Blätter? Ring mit Loch sauber? Lücken an den Aussparungen?","eigene Worte"]]},
-  { nr:"10", titel:"Computer-Schrift mit und ohne Stabilisieren", tags:["V11"],
+  { nr:"12", titel:"Computer-Schrift mit und ohne Stabilisieren", tags:["V11"],
     ziel:"Liegt Schrift auf Strick mit Unterlage glatter?",
     schritte:[
       "Strickstoff mit Vlies, großer Ovalrahmen",
@@ -256,10 +316,10 @@ const TESTS = [
       "Foto von beiden nebeneinander, auch schräg von der Seite"
     ],
     fragen:[["Welches „Anna“ sieht besser aus und warum?","mit / ohne"]]},
-  { nr:"11", titel:"Lage im Rahmen", tags:["V7","Experte"],
+  { nr:"13", titel:"Lage im Rahmen", tags:["V7","Experte"],
     ziel:"Wenn das Design nicht in der Mitte des Rahmens liegt: stickt die Maschine es an der gezeichneten Stelle oder trotzdem in der Mitte?",
     schritte:[
-      "Ein kleines Design öffnen (z. B. „Anna“ von Test 10)",
+      "Ein kleines Design öffnen (z. B. „Anna“ von Test 12)",
       "Oben auf Experte umschalten, das Design in die <b>linke obere Ecke</b> des Rahmens ziehen",
       "Im Inspektor Reiter „Design“ bei Start/Ende <b>Start = Designmitte</b> wählen",
       "Übertragen → „Start“: wohin fährt der Rahmen? Zur gezeichneten Stelle oder zur Mitte?",
@@ -270,8 +330,6 @@ const TESTS = [
 ];
 
 const SPAETER = [
-  { nr:"·", titel:"Verlauf auf dem Kalibrierblatt", tags:["V14","wartet auf A1"],
-    ziel:"Das Verlauf-Objekt wird erst noch ins Kalibrierblatt eingebaut (Aufgabe A1 am Rechner)."},
   { nr:"·", titel:"Stippling-Probe", tags:["V16","Datei folgt"],
     ziel:"Fläche etwa 60 × 40 mm mit Stippling 2,0 / 3,0 mm. Die Datei dafür wird noch vorbereitet."},
   { nr:"·", titel:"Design dauerhaft in der Maschine speichern", tags:["V5","nur nach Zustimmung"],
