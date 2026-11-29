@@ -15,7 +15,7 @@ Pflege: Claude Code trägt hier bei jeder Kern-Änderung, die die Oberfläche be
 
 ---
 
-## 29.11.2026 – Nach dem Probestick: kürzere Fäden, Unterlage auf Strick, Umrandung, Eingabefelder, Commit (folgt)
+## 29.11.2026 – Nach dem Probestick: kürzere Fäden, Unterlage auf Strick, Umrandung, Eingabefelder, Commit 333cdc1
 - **`kuerzeste_verbindung` Standard jetzt `true`** (Feld fehlt = an). Die Oberfläche zeigt den Haken an, solange das
   Feld nicht `false` ist (Inspektor Design angepasst).
 - Neues Design-Feld **`unterlage_strick`** (Standard `true`): bei Strick-Stoffen bekommen Flächen (`tatami`, `muster`)
