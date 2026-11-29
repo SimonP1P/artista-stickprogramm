@@ -132,11 +132,22 @@ textarea{min-height:70px;border:1px solid #9aa39f;border-radius:4px;resize:none}
     </ul>
   </div>
 
+  <div class="neu">
+    <p><b>Alle Testdateien sind fertig</b> – Rahmen, Stoff und alle Werte sind schon eingestellt. Nur öffnen, übertragen, sticken, messen, Foto schicken.</p>
+    <p>Die Dateien liegen auf drei Wegen bereit (einer reicht):</p>
+    <ul>
+      <li><b>Im Projektordner</b> nach <code>git pull</code> unter <code>stickprogramm\beispiele\</code></li>
+      <li><b>Als ZIP</b> <code>Testdateien_Testtag.zip</code> (kommt mit dieser PDF) – entpacken, im Programm Datei → Öffnen</li>
+      <li><b>In dieser PDF angehängt</b> (Büroklammer-Symbol in Adobe Reader)</li>
+    </ul>
+    <p class="small">2 nachtest_strick · 3 satinbalken_50x72 · 4 und 8 pruefmuster · 5 und 6 kalibrierblatt · 7 kalibrierblatt_strick · 9 pruefmuster2 · 10 knopfloecher · 11 blume · 12 anna_stabilisieren · 13 lage_im_rahmen · 14 stippling_probe (alle <code>.json</code>)</p>
+  </div>
+
   <div class="regeln">
     <p><b>Drei Regeln für jeden Test</b></p>
     <p>1. Beim Übertragen: <b>Nadel oben, Hände weg</b> vom Rahmen. Der Rahmen kann sich bewegen.</p>
     <p>2. Immer mit <b>Vlies</b> sticken, immer <b>Stickgarn</b> (kein Nähgarn).</p>
-    <p>3. Nach jedem Stick <b>ein Foto</b> mit Lineal daneben, von oben, gutes Licht. Wenn etwas komisch aussieht, Foto vom Display. <b>Neu:</b> Bei eigenen Designs vor dem Übertragen <b>Datei → Speichern</b> und die Datei mitschicken.</p>
+    <p>3. Nach jedem Stick <b>ein Foto</b> mit Lineal daneben, von oben, gutes Licht. Wenn etwas komisch aussieht, Foto vom Display. Wenn du etwas am Design änderst: vor dem Übertragen <b>Datei → Speichern</b> und die Datei mitschicken.</p>
   </div>
 
   <main id="liste" style="display:flex;flex-direction:column;gap:20px"></main>
@@ -147,7 +158,7 @@ textarea{min-height:70px;border:1px solid #9aa39f;border-radius:4px;resize:none}
     <div id="spaeter" style="display:flex;flex-direction:column;gap:14px"></div>
   </section>
 
-  <footer>Stand 29.11.2026 · alle Tests im großen Ovalrahmen 145 × 255, außer Test 3 (kleiner Rahmen 50 × 72) · Quelle: ROADMAP.md, Tabelle „Vor Ort“ (V2–V20). Dateien liegen im Projektordner unter <code>stickprogramm/beispiele/</code>.</footer>
+  <footer>Stand 29.11.2026 · alle Testdateien fertig eingestellt · großer Ovalrahmen 145 × 255, außer Test 3 (kleiner Rahmen 50 × 72) · Quelle: ROADMAP.md, Tabelle „Vor Ort“ (V2–V20). Dateien liegen im Projektordner unter <code>stickprogramm/beispiele/</code>.</footer>
 </div>
 
 <script>
@@ -172,7 +183,7 @@ const TESTS = [
       "Doppelklick. Bei „Der Computer wurde durch Windows geschützt“: „Weitere Informationen“ → „Trotzdem ausführen“, dann installieren",
       "„Artista Stickprogramm“ aus dem Startmenü starten",
       "Kurz prüfen: Text anlegen → sind Stick-Alphabete da? Schritt 3 → sind Garnkarten da? Schritt 1 → steht unter dem Stoff der Haken „Unterlage auf Strick“?",
-      "Testdateien holen: im Projektordner <code>git pull</code> ausführen (die Beispiele unter <code>stickprogramm\\beispiele</code> sind nicht im Installer)",
+      "Testdateien holen: im Projektordner <code>git pull</code> ausführen – oder die ZIP <code>Testdateien_Testtag.zip</code> entpacken (die Beispiele sind nicht im Installer)",
       "Maschine einschalten, Stickmodul dran, PC-Kabel an COM3"
     ],
     notiz:true},
@@ -196,15 +207,15 @@ const TESTS = [
       ["Querlinie im 4-mm-Balken?","ja / nein"]
     ]},
   { nr:"3", titel:"Satinbalken wie beim letzten Mal, mit Datei", tags:["V20","kleiner Rahmen"],
-    ziel:"Beim letzten Test hatte der breite Balken eine Querlinie. Ohne die Design-Datei lässt sich das nicht nachrechnen. Diesmal wird die Datei gespeichert.",
+    ziel:"Beim letzten Test hatte der breite Balken eine Querlinie. Die fertige Datei baut das Design vom letzten Mal nach (drei Satinbalken 1,5 / 2,5 / 4 mm im Kasten, gelber Step-Balken daneben).",
     schritte:[
       "Feste Webware mit Vlies in den <b>kleinen Rahmen 50 × 72</b>",
-      "Datei → Neu, in Schritt 1 den kleinen Rahmen wählen, dann <b>genauso zeichnen wie beim letzten Mal</b>: drei Satinbalken, ein Kasten drumherum, ein Balken in zweiter Farbe daneben",
-      "<b>Datei → Speichern</b> (z. B. <code>satinbalken.json</code>), Datei an Simon schicken",
-      "Übertragen → „Start“ → sticken",
-      "Foto mit Lineal, auch vom Bildschirm (Ansicht „Stiche“)"
+      "Datei → Öffnen → <code>"+BSP+"satinbalken_50x72.json</code> (Rahmen und Stoff sind schon eingestellt)",
+      "Übertragen → „Start“ → sticken (Rot, dann Gelb)",
+      "Breite der drei roten Balken messen und unten eintragen",
+      "Foto mit Lineal"
     ],
-    fragen:[["Querlinie im breiten Balken wieder da?","ja / nein"],["Dateiname der gespeicherten Datei","z. B. satinbalken.json"]]},
+    fragen:[["Querlinie im 4-mm-Balken wieder da?","ja / nein"],["Breite der Balken (Soll 1,5 / 2,5 / 4,0 mm)","z. B. 1,4 / 2,4 / 3,8"],["Fäden zwischen Balken und Kasten kurz?","ja / nein"]]},
   { nr:"4", titel:"Übertragen, dann „Start“", tags:["V17","V2/V3","wichtig"],
     ziel:"Wartet die Maschine, bis im Programm „Start“ gedrückt wird? Und zeigt das Display die Garnfarben und das Bild?",
     schritte:[
@@ -253,7 +264,7 @@ const TESTS = [
     ziel:"Dasselbe wie Test 5, aber auf dehnbarem Stoff.",
     schritte:[
       "Strickstoff mit Vlies einspannen (nicht dehnen beim Einspannen)",
-      "Kalibrierblatt wieder öffnen, in Schritt 1 Stoff auf <b>„Strick / Jersey, mittel“</b> stellen (Haken „Unterlage auf Strick“ an lassen)",
+      "Datei → Öffnen → <code>"+BSP+"kalibrierblatt_strick.json</code> (dasselbe Blatt, Stoff schon auf „Strick / Jersey, mittel“ und „Unterlage auf Strick“ an)",
       "Übertragen → „Start“ → sticken",
       "Messen wie in Test 5 und unten eintragen, Foto mit Lineal"
     ],
@@ -299,8 +310,7 @@ const TESTS = [
     ziel:"Eine Zeichnung aus Inkscape wird automatisch in Stiche umgewandelt.",
     schritte:[
       "Feste Webware mit Vlies, großer Ovalrahmen",
-      "Datei → Neu, in Schritt 1 den <b>großen Ovalrahmen</b> wählen, dann Schritt 2 → Kachel „SVG einlesen“ → <code>"+BSP+"blume.svg</code>",
-      "Größe so lassen (etwa 90 × 84 mm)",
+      "Datei → Öffnen → <code>"+BSP+"blume.json</code> (schon aus der Zeichnung umgewandelt, etwa 90 × 84 mm, 10 Farben)",
       "Übertragen → „Start“ → sticken",
       "Foto"
     ],
@@ -309,29 +319,32 @@ const TESTS = [
     ziel:"Liegt Schrift auf Strick mit Unterlage glatter?",
     schritte:[
       "Strickstoff mit Vlies, großer Ovalrahmen",
-      "Datei → Neu, in Schritt 1 den <b>großen Ovalrahmen</b> wählen, dann Schritt 2 → Text „Anna“",
-      "Schrift wählen → Reiter „Auf dem Computer“ → <b>Arial Black</b>, Höhe <b>20 mm</b>",
-      "Häkchen <b>„Stabilisieren“ an</b> → übertragen → sticken",
-      "Häkchen <b>„Stabilisieren“ aus</b> → daneben noch einmal sticken",
-      "Foto von beiden nebeneinander, auch schräg von der Seite"
+      "Datei → Öffnen → <code>"+BSP+"anna_stabilisieren.json</code>: zweimal „Anna“ in Arial Black, 20 mm hoch – <b>oben mit</b> Stabilisieren, <b>unten ohne</b>",
+      "Übertragen → „Start“ → sticken (beide in einem Durchgang)",
+      "Foto von beiden, auch schräg von der Seite"
     ],
-    fragen:[["Welches „Anna“ sieht besser aus und warum?","mit / ohne"]]},
+    fragen:[["Welches „Anna“ sieht besser aus und warum?","oben (mit) / unten (ohne)"]]},
   { nr:"13", titel:"Lage im Rahmen", tags:["V7","Experte"],
     ziel:"Wenn das Design nicht in der Mitte des Rahmens liegt: stickt die Maschine es an der gezeichneten Stelle oder trotzdem in der Mitte?",
     schritte:[
-      "Ein kleines Design öffnen (z. B. „Anna“ von Test 12)",
-      "Oben auf Experte umschalten, das Design in die <b>linke obere Ecke</b> des Rahmens ziehen",
-      "Im Inspektor Reiter „Design“ bei Start/Ende <b>Start = Designmitte</b> wählen",
+      "Datei → Öffnen → <code>"+BSP+"lage_im_rahmen.json</code>: roter Kreis oben links, kleines schwarzes Kreuz genau in der Rahmenmitte, Start = Designmitte ist schon eingestellt",
       "Übertragen → „Start“: wohin fährt der Rahmen? Zur gezeichneten Stelle oder zur Mitte?",
       "Am Display ansehen, wo das Design liegt (Foto)",
-      "Sticken ist hier nicht nötig: „Abbrechen“ reicht"
+      "Wer mag, stickt es: das <b>schwarze Kreuz</b> muss dann genau auf der Mitte der Stickschablone liegen, sonst ist das Design verschoben"
     ],
-    fragen:[["Wo lag das Design?","an der gezeichneten Stelle / in der Mitte"]]}
+    fragen:[["Wo lag das Design?","an der gezeichneten Stelle / in der Mitte"]]},
+  { nr:"14", titel:"Stippling-Probe", tags:["V16"],
+    ziel:"Eine Fläche 60 × 40 mm mit einer mäandernden Laufstich-Linie (Stippling, Stichlänge 2,0 mm, Schlaufen 3,0 mm) und schwarzem Umriss.",
+    schritte:[
+      "Feste Webware mit Vlies, großer Ovalrahmen",
+      "Datei → Öffnen → <code>"+BSP+"stippling_probe.json</code>",
+      "Übertragen → „Start“ → sticken (Blau, dann Schwarz)",
+      "Foto mit Lineal"
+    ],
+    fragen:[["Liegen die Schlaufen ruhig und bleibt die Linie im schwarzen Umriss?","eigene Worte"]]}
 ];
 
 const SPAETER = [
-  { nr:"·", titel:"Stippling-Probe", tags:["V16","Datei folgt"],
-    ziel:"Fläche etwa 60 × 40 mm mit Stippling 2,0 / 3,0 mm. Die Datei dafür wird noch vorbereitet."},
   { nr:"·", titel:"Design dauerhaft in der Maschine speichern", tags:["V5","nur nach Zustimmung"],
     ziel:"Schreibt dauerhaft in den Speicher der Maschine. Erst nach ausdrücklichem OK von Simon."}
 ];

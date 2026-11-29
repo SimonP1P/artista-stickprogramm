@@ -1,0 +1,9 @@
+{
+  "name": "Anna mit und ohne Stabilisieren",
+  "rahmen": "artista 255 x 145 Oval",
+  "stoff": "Knit Medium Weight",
+  "objekte": [
+    {"art": "ttf", "name": "Anna MIT Stabilisieren", "text": "Anna", "schrift": "Arial Black", "hoehe": 20, "stichart": "auto", "unterlage": ["mittellauf", "zickzack"], "farbe": "#1f3a93", "position": [0, 25]},
+    {"art": "ttf", "name": "Anna OHNE Stabilisieren", "text": "Anna", "schrift": "Arial Black", "hoehe": 20, "stichart": "auto", "unterlage": "keine", "farbe": "#1f3a93", "position": [0, -15]}
+  ]
+}

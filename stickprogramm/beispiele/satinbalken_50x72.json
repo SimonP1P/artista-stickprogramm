@@ -1,0 +1,12 @@
+{
+  "name": "Satinbalken 50x72",
+  "rahmen": "artista 50 x 72 Normal",
+  "stoff": "Woven Medium Weight",
+  "objekte": [
+    {"art": "satinflaeche", "name": "Balken 1,5 mm", "farbe": "#c0392b", "umriss": {"rechteck": {"mitte": [-17, 0], "breite": 1.5, "hoehe": 20}}},
+    {"art": "satinflaeche", "name": "Balken 2,5 mm", "farbe": "#c0392b", "umriss": {"rechteck": {"mitte": [-10, 0], "breite": 2.5, "hoehe": 20}}},
+    {"art": "satinflaeche", "name": "Balken 4 mm", "farbe": "#c0392b", "umriss": {"rechteck": {"mitte": [-1, 0], "breite": 4, "hoehe": 20}}},
+    {"art": "lauf", "name": "Kasten", "farbe": "#c0392b", "geschlossen": true, "punkte": {"rechteck": {"mitte": [-8, 0], "breite": 30, "hoehe": 30}}},
+    {"art": "tatami", "name": "Step-Balken", "farbe": "#f1c40f", "umriss": {"rechteck": {"mitte": [15, 0], "breite": 8, "hoehe": 28}}}
+  ]
+}

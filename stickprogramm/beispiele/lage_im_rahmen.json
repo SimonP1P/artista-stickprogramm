@@ -1,0 +1,10 @@
+{
+  "name": "Lage im Rahmen",
+  "rahmen": "artista 255 x 145 Oval",
+  "stoff": "Woven Medium Weight",
+  "start": "designmitte",
+  "objekte": [
+    {"art": "tatami", "name": "Kreis oben links", "farbe": "#c0392b", "umriss": {"kreis": {"mitte": [-35, 85], "radius": 10}}},
+    {"art": "lauf", "name": "Kreuz Rahmenmitte", "farbe": "#1b2631", "punkte": [[-5, 0], [5, 0]]}
+  ]
+}

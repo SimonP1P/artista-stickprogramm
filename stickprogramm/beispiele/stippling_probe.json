@@ -1,0 +1,9 @@
+{
+  "name": "Stippling-Probe",
+  "rahmen": "artista 255 x 145 Oval",
+  "stoff": "Woven Medium Weight",
+  "objekte": [
+    {"art": "stippling", "name": "Stippling 2,0 / 3,0 mm", "farbe": "#1f3a93", "laenge": 2.0, "abstand": 3.0, "umriss": {"rechteck": {"mitte": [0, 0], "breite": 60, "hoehe": 40}}},
+    {"art": "lauf", "name": "Umriss", "farbe": "#1b2631", "geschlossen": true, "punkte": {"rechteck": {"mitte": [0, 0], "breite": 60, "hoehe": 40}}}
+  ]
+}
