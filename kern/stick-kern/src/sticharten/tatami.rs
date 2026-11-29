@@ -73,7 +73,11 @@ fn ring_stueck(ring: &[Punkt], s0: f64, s1: f64) -> Linie {
 /// Laufweg vom Ende eines Teilbereichs zum Anfang des nächsten am gemeinsamen Rand entlang (kürzere Richtung).
 /// `None`, wenn beide Punkte nicht nah an demselben Rand liegen (dann bleibt es beim Sprung).
 fn laufweg(von: Punkt, nach: Punkt, ringe: &[Linie], e: &TatamiEinstellung) -> Option<Linie> {
-    let toleranz = 1.0_f64.max(3.0 * e.zugausgleich);
+    laufweg_mit(von, nach, ringe, e, 1.0_f64.max(3.0 * e.zugausgleich))
+}
+
+/// Laufweg am Rand (wie `laufweg`) mit eigener Toleranz, wie weit Anfang und Ende vom Ring entfernt liegen dürfen.
+pub(crate) fn laufweg_mit(von: Punkt, nach: Punkt, ringe: &[Linie], e: &TatamiEinstellung, toleranz: f64) -> Option<Linie> {
     let mut best: Option<(f64, Linie)> = None;
     for ring in ringe {
         let ((d0, s0), (d1, s1)) = (auf_ring(von, ring), auf_ring(nach, ring));

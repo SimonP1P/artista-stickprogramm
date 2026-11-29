@@ -1175,7 +1175,16 @@ impl Objekt {
                 }
                 let mut te = e.tatami.clone();
                 te.effekte.welle = welle.clone();
-                wege.extend(tatami(umriss, loecher, &te, Some(w), start));
+                let fuellung = tatami(umriss, loecher, &te, Some(w), start);
+                crate::sticharten::unterlagen::unterlage_anschliessen(
+                    &mut wege,
+                    fuellung.first().and_then(|l| l.first().copied()),
+                    umriss,
+                    loecher,
+                    &e.unterlage,
+                    &e.tatami,
+                );
+                wege.extend(fuellung);
                 Ok(wege)
             }
             ObjektArt::Wendefuellung {
@@ -1227,7 +1236,16 @@ impl Objekt {
                 let t = m.teilung(*groesse);
                 let mut te = e.tatami.clone();
                 te.effekte.welle = welle.clone();
-                wege.extend(tatami_mit_teilung(umriss, loecher, &te, Some(w), start, Some(&t)));
+                let fuellung = tatami_mit_teilung(umriss, loecher, &te, Some(w), start, Some(&t));
+                crate::sticharten::unterlagen::unterlage_anschliessen(
+                    &mut wege,
+                    fuellung.first().and_then(|l| l.first().copied()),
+                    umriss,
+                    loecher,
+                    &e.unterlage,
+                    &e.tatami,
+                );
+                wege.extend(fuellung);
                 Ok(wege)
             }
         }

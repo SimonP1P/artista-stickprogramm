@@ -1,0 +1,14 @@
+{
+  "name": "Nachtest Strick",
+  "rahmen": "artista 255 x 145 Oval",
+  "stoff": "Knit Medium Weight",
+  "objekte": [
+    {"art": "satinflaeche", "name": "Balken 1,5 mm", "farbe": "#c0392b", "umriss": {"rechteck": {"mitte": [-36, -5], "breite": 1.5, "hoehe": 20}}},
+    {"art": "satinflaeche", "name": "Balken 2,5 mm", "farbe": "#c0392b", "umriss": {"rechteck": {"mitte": [-29, -5], "breite": 2.5, "hoehe": 20}}},
+    {"art": "satinflaeche", "name": "Balken 4 mm", "farbe": "#c0392b", "umriss": {"rechteck": {"mitte": [-20, -5], "breite": 4, "hoehe": 20}}},
+    {"art": "lauf", "name": "Kasten", "farbe": "#c0392b", "geschlossen": true, "punkte": {"rechteck": {"mitte": [-27, -5], "breite": 26, "hoehe": 28}}},
+    {"art": "tatami", "name": "C ohne Unterlage", "farbe": "#c0392b", "unterlage": false, "umriss": {"rechteck": {"mitte": [25, -5], "breite": 30, "hoehe": 30}}},
+    {"art": "tatami", "name": "B mit Unterlage", "farbe": "#c0392b", "umriss": {"rechteck": {"mitte": [25, 35], "breite": 30, "hoehe": 30}}},
+    {"art": "tatami", "name": "A Quadrat mit Satinkante", "farbe": "#c0392b", "umriss": {"rechteck": {"mitte": [-25, 35], "breite": 30, "hoehe": 30}}, "umrandung": {"art": "satin", "aussen": true, "breite": 2, "farbe": "#9aa0a6"}}
+  ]
+}

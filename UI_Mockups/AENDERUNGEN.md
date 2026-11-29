@@ -23,6 +23,8 @@ Pflege: Claude Code trägt hier bei jeder Kern-Änderung, die die Oberfläche be
   Experte: Inspektor Design.
 - **`umrandung.einzug` ohne Angabe** jetzt je Art und Stoff: Lauf/Dreifach 0,3 mm, Satinkante 0,6 mm, auf Strick
   1,0 mm; Satinkante mit Edge-Walk-Unterlage. Im Schema ist `einzug` jetzt optional (kein fester Standard mehr).
+- Kern ohne neue Felder: Flächen-Unterlage (Step) ohne Sprung zwischen Randlauf, Reihen und Füllung (vorher bis 28 mm).
+- Neues Beispiel `stickprogramm/beispiele/nachtest_strick.json` (Nachtest auf Strick), Kalibrierblatt mit Verlauf.
 - Oberfläche: Eingabefelder im hellen Modus weiß mit klarem Rand, gesperrte Felder grau mit blasser Schrift;
   `autocomplete="off"` für alle Felder (leerer weißer Vorschlagskasten unter WebView2).
 

@@ -148,18 +148,6 @@ pub fn flaechen_unterlage(
 ) -> Vec<Linie> {
     let rand_umriss = versatz_ring(umriss, e.rand, 3.0);
     let rand_loecher: Vec<Linie> = loecher.iter().map(|l| versatz_ring(l, -e.rand, 3.0)).collect();
-    let mut ring: Linie = rand_umriss.clone();
-    ring.push(rand_umriss[0]);
-    if let Some(s) = start {
-        let mut i = 0;
-        for j in 1..rand_umriss.len() {
-            if abstand(rand_umriss[j], s) < abstand(rand_umriss[i], s) {
-                i = j;
-            }
-        }
-        ring = rand_umriss[i..].iter().chain(&rand_umriss[..=i]).copied().collect();
-    }
-    let mut wege = vec![lauf(&ring, e.tatami_randlauf, e.tatami_randlauf_lauf)];
     let te = TatamiEinstellung {
         abstand: e.tatami_abstand,
         laenge: e.tatami_laenge,
@@ -169,9 +157,56 @@ pub fn flaechen_unterlage(
         zugausgleich: e.zugausgleich,
         ..Default::default()
     };
-    let start_fuellung = wege[0].last().copied();
-    wege.extend(tatami(&rand_umriss, &rand_loecher, &te, None, start_fuellung));
+    // Reihen der Step-Unterlage zuerst (Anfang nahe `start`), dann der Randlauf als Ring, der an der Ecke nächst dem
+    // Anfang der Reihen beginnt und endet – so folgt kein Sprung quer über die Fläche (eigene Festlegung, Probestick
+    // 29.11.2026; vorher begann der Ring nahe `start` und die Reihen an ihrer eigenen Ecke, bis 28 mm entfernt)
+    let reihen = tatami(&rand_umriss, &rand_loecher, &te, None, start);
+    let ziel = reihen.first().and_then(|l| l.first().copied()).or(start);
+    let mut ring: Linie = rand_umriss.clone();
+    ring.push(rand_umriss[0]);
+    if let Some(s) = ziel {
+        let mut i = 0;
+        for j in 1..rand_umriss.len() {
+            if abstand(rand_umriss[j], s) < abstand(rand_umriss[i], s) {
+                i = j;
+            }
+        }
+        ring = rand_umriss[i..].iter().chain(&rand_umriss[..=i]).copied().collect();
+    }
+    let mut wege = vec![lauf(&ring, e.tatami_randlauf, e.tatami_randlauf_lauf)];
+    wege.extend(reihen);
     wege
+}
+
+/// Unterlage einer Fläche mit der Füllung verbinden: liegen Ende der Unterlage und Anfang der Füllung weiter als 2 mm
+/// auseinander, läuft ein Laufweg am Rand der Unterlage (`rand` nach innen) dorthin – er wird von der Füllung überdeckt,
+/// wie die Laufwege zwischen Teilbereichen im Original (`Analyse_Teil3/08`). Ohne passenden Rand bleibt der Sprung.
+/// Eigene Festlegung (Probestick 29.11.2026: Sprung von 28 mm zwischen Unterlage und Füllung eines Quadrats).
+pub fn unterlage_anschliessen(unterlage: &mut [Linie], fuellung_anfang: Option<Punkt>, umriss: &[Punkt], loecher: &[Linie], e: &UnterlageEinstellung, tatami: &TatamiEinstellung) {
+    let (Some(letzte), Some(nach)) = (unterlage.last_mut(), fuellung_anfang) else {
+        return;
+    };
+    let Some(&von) = letzte.last() else {
+        return;
+    };
+    if abstand(von, nach) <= 2.0 {
+        return;
+    }
+    let mut ringe: Vec<Linie> = Vec::new();
+    let mut r = versatz_ring(umriss, e.rand, 3.0);
+    r.push(r[0]);
+    ringe.push(r);
+    for l in loecher {
+        let mut r = versatz_ring(l, -e.rand, 3.0);
+        if r.is_empty() {
+            continue;
+        }
+        r.push(r[0]);
+        ringe.push(r);
+    }
+    if let Some(weg) = super::tatami::laufweg_mit(von, nach, &ringe, tatami, e.rand + 1.5) {
+        letzte.extend(weg.into_iter().skip(1));
+    }
 }
 
 #[cfg(test)]

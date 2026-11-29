@@ -31,6 +31,10 @@ Ziel (Nutzer, 18.11.2026): eigene Digitalisier-Software nach dem Vorbild BERNINA
 - [x] A1 erledigt 29.11.2026: Verlauf-Balken (Step 60 × 14 mm, 0,4 → 2,0 mm) unten auf dem Kalibrierblatt
 - [ ] A10 **Querlinie im breiten Satinbalken** (Probestick 29.11.2026): beim nächsten Test **Design-Datei speichern**
   und mitschicken, dann nachrechnen (Nachbau zeigt keine Naht) – mit dem Nutzer beim nächsten Mal durchgehen
+- [ ] A11 **Einstich bei Flächen frei am Rand** wie das Original (69 % am ersten Knoten, `Analyse_Teil3/16` §3): der
+  Kern beginnt Step-Flächen nur an einem Reihenende (bei 45° in einer Ecke) – zwischen zwei Flächen bleiben deshalb
+  Fäden von 30–50 mm, obwohl die Flächen nah liegen (Nachtest-Datei `nachtest_strick.json`). Ziel: Beginn am Randpunkt
+  nächst dem vorigen Ende, Laufweg unter der Füllung zur ersten Reihe – ~1 Schritt
 - [ ] A9 **Kaputtes Objekt blockiert nicht mehr alles** (Nutzer 24.11.2026: ja, aber erst nach „los“): Kern überspringt
   ein Objekt, das nicht berechnet werden kann, und meldet es; Oberfläche markiert es rot, alles andere bleibt
   bearbeitbar (heute: ein Fehler → ganze Vorschau steht still, z. B. Knopfloch ohne Vorlagen) – ~1 Schritt
